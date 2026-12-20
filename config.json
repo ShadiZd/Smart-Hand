@@ -1,0 +1,88 @@
+{
+  "camera": {
+    "index": 0,
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "backend": "dshow",
+    "mirror": true
+  },
+  "models": {
+    "pose": "models/pose_landmarker_lite.task",
+    "hand": "models/hand_landmarker.task",
+    "pose_confidence": 0.5,
+    "hand_confidence": 0.4,
+    "delegate": "cpu",
+    "inference_width": 0,
+    "hand_interval": 2
+  },
+  "tracking": {
+    "arm": "auto",
+    "grip": true,
+    "min_visibility": 0.5
+  },
+  "mapping": {
+    "mode": "hand",
+    "base_gain": 120.0,
+    "limits": {
+      "base_deg": [-85.0, 65.0],
+      "shoulder_deg": [-75.0, 70.0],
+      "grip_pct": [0.0, 100.0]
+    },
+    "smoothing": {
+      "min_cutoff": 1.2,
+      "beta": 0.02,
+      "d_cutoff": 1.0
+    },
+    "deadband_deg": 0.15,
+    "max_rate_deg_s": 400.0
+  },
+  "output": {
+    "path": "arm_state.json",
+    "write_hz": 15.0,
+    "heartbeat_s": 1.0,
+    "pretty": false
+  },
+  "calibration": {
+    "path": "calibration.json",
+    "prep_s": 2.0,
+    "sweep_s": 4.0
+  },
+  "learning": {
+    "enabled": true,
+    "data": "training_data.json",
+    "model": "arm_model.json",
+    "degree": {"base_deg": 3, "shoulder_deg": 3, "grip_pct": 2},
+    "ridge": 0.0001,
+    "min_samples": 6,
+    "auto_capture": true,
+    "auto_train": true,
+    "samples_per_sweep": 24,
+    "merge_tol_deg": 4.0,
+    "max_samples_per_joint": 160
+  },
+  "servo": {
+    "base": {"port": "E", "min_deg": -85.0, "max_deg": 65.0, "invert": false, "home_deg": 0.0},
+    "elbow": {"port": "C", "min_deg": -75.0, "max_deg": 70.0, "invert": false, "home_deg": 0.0},
+    "gripper": {"port": "A", "min_deg": -148.0, "max_deg": 0.0, "invert": false, "home_deg": 0.0}
+  },
+  "controller": {
+    "state_path": "arm_state.json",
+    "hub_script": "hub_main.py",
+    "hub_name": "Chicken",
+    "rate_hz": 15.0,
+    "stale_ms": 1000,
+    "hold_on_lost": true,
+    "home_on_start": false,
+    "speed_deg_s": 150.0,
+    "home_speed_deg_s": 100.0,
+    "max_step_deg": 12.0,
+    "scan_timeout_s": 10.0,
+    "reconnect": true,
+    "reconnect_delay_s": 3.0
+  },
+  "display": {
+    "enabled": true,
+    "show_fps": true
+  }
+}

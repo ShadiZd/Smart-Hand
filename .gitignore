@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+models/*.task
+models/*.part
+arm_state.json
+arm_state.json.tmp
+calibration.json
+calibration.json.tmp
+training_data.json
+training_data.json.tmp
+arm_model.json
+arm_model.json.tmp
+*.log
+
+pics/

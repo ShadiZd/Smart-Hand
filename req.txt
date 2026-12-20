@@ -1,0 +1,5 @@
+opencv-python>=4.9
+mediapipe>=1.3.0
+numpy>=1.24
+pybricksdev>=2.3
+bleak>=0.22
