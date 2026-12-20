@@ -542,6 +542,6 @@ For teleoperation, CPU tuning is normally enough (the loop already runs around
 
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
-![image](pic/IMG_20261220_162706.jpg)
-![image](pic/IMG_20261220_162734.jpg)
+![Application screenshot](pic/IMG_20261220_162706.jpg)
+![Application screenshot](pic/IMG_20261220_162734.jpg)
 
