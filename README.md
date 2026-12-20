@@ -539,3 +539,7 @@ For teleoperation, CPU tuning is normally enough (the loop already runs around
   arm fall.
 - Test everything with `controller.py --dry-run` before connecting the robot.
 - Do not power-cycle the hub mid-motion; stop the bridge first (it sends `S`).
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+![Alt text](pic/IMG_20261220_162706.jpg)
